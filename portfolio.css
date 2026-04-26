@@ -1,0 +1,992 @@
+/* --- 1. ALAPBEÁLLÍTÁSOK & VÁLTOZÓK --- */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,700;0,900&display=swap');
+
+:root {
+    --color-yellow: #FFD700;
+    --color-yellow-glow: rgba(255, 215, 0, 0.3);
+    --color-white: #ffffff;
+    --color-black: #050505;
+    --main-font: "Montserrat", sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+
+    font-family: var(--main-font);
+
+    background-color: var(--color-black);
+
+    color: var(--color-white);
+
+    line-height: 1.6;
+
+    overflow-x: hidden;
+
+    background-image: repeating-linear-gradient(
+
+        -45deg,
+
+        rgba(255, 255, 255, 0.02) 0px,
+
+        rgba(255, 255, 255, 0.02) 2px,
+
+        transparent 2px,
+
+        transparent 10px
+
+       
+
+    );
+}
+/* --- 2. FIXÁLT HEADER & LOGÓ --- */
+.header-main-float {
+    position: fixed;
+    top: 30px;
+    left: 30px;
+    z-index: 2000000;
+    pointer-events: none;
+}
+
+.logo-float-wrapper { 
+    animation: logoFloat 4s ease-in-out infinite; 
+    pointer-events: auto; 
+}
+
+.header-logo { 
+    height: 50px; 
+    cursor: pointer; 
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.2)); 
+    animation: logoGlow 3s ease-in-out infinite;
+}
+
+.header-logo:hover { 
+    transform: scale(1.15); 
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+}
+
+@keyframes logoFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes logoGlow { 0%, 100% { filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.3)); } 50% { filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.6)); } }
+
+/* --- 3. FIXÁLT MENÜ GOMB & LISTA --- */
+.nav-fixed-wrapper { 
+    position: fixed; 
+    top: 30px; 
+    right: 30px; 
+    z-index: 2000000; 
+}
+
+.list-container { position: relative; }
+
+.more-button {
+    background-color: var(--color-yellow);
+    box-shadow: 0px 0px 0px 4px var(--color-yellow-glow);
+    border-radius: 50%; 
+    width: 55px; 
+    height: 55px; 
+    border: none; 
+    cursor: pointer;
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    transition: all 0.3s ease;
+    z-index: 2000001;
+}
+
+.more-button:hover { 
+    transform: scale(1.05); 
+    box-shadow: 0px 0px 0px 8px var(--color-yellow-glow); 
+}
+
+.list-container.active .more-button { animation: onePulse 0.6s forwards linear; }
+
+@keyframes onePulse {
+    0% { box-shadow: 0px 0px 0px 0px var(--color-yellow-glow); }
+    50% { box-shadow: 0px 0px 0px 15px rgba(255, 215, 0, 0); }
+    100% { box-shadow: 0px 0px 0px 4px var(--color-yellow-glow); }
+}
+
+.menu-icon-wrapper { width: 20px; height: 14px; display: flex; flex-direction: column; justify-content: space-between; transition: 0.3s; }
+.menu-icon-line { background-color: #000; width: 100%; height: 2px; border-radius: 2px; transition: 0.3s; }
+.menu-icon-line.half { width: 50%; }
+.menu-icon-line.first { transform-origin: right; }
+.menu-icon-line.last { align-self: flex-end; transform-origin: left; }
+
+.list-container.active .menu-icon-wrapper { transform: rotate(-45deg); }
+.list-container.active .menu-icon-line.first { transform: rotate(-90deg) translateX(1px); }
+.list-container.active .menu-icon-line.last { transform: rotate(-90deg) translateX(-1px); }
+
+.more-button-list {
+    background-color: #161616; 
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    border-radius: 12px; 
+    list-style: none; 
+    width: 260px; 
+    padding: 10px;
+    position: absolute; 
+    right: 0; 
+    top: 70px;
+    opacity: 0; 
+    visibility: hidden; 
+    transform: scale(0.8) translateY(-20px);
+    transform-origin: top right;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.list-container.active .more-button-list { opacity: 1; visibility: visible; transform: scale(1) translateY(0); }
+
+.more-button-list-item { 
+    padding: 12px 15px; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    color: #fff; 
+    font-weight: 700; 
+    font-size: 13px; 
+    text-transform: uppercase; 
+    list-style: none;
+    opacity: 0;
+    transform: translateX(-15px);
+    transition: 0.2s ease;
+}
+
+.more-button-list-item:hover { background-color: rgba(255, 215, 0, 0.1); color: var(--color-yellow); }
+
+.list-container.active .more-button-list-item { animation: fadeInItem 0.4s forwards; }
+.more-button-list-item:nth-child(1) { animation-delay: 0.1s; }
+.more-button-list-item:nth-child(2) { animation-delay: 0.15s; }
+.more-button-list-item:nth-child(3) { animation-delay: 0.2s; }
+.more-button-list-item:nth-child(4) { animation-delay: 0.25s; }
+.more-button-list-item:nth-child(5) { animation-delay: 0.3s; }
+.more-button-list-item:nth-child(6) { animation-delay: 0.35s; }
+.more-button-list-item:nth-child(7) { animation-delay: 0.4s; }
+.more-button-list-item:nth-child(8) { animation-delay: 0.45s; }
+.more-button-list-item:nth-child(9) { animation-delay: 0.5s; }
+.more-button-list-item:nth-child(10) { animation-delay: 0.55s; }
+
+@keyframes fadeInItem { 100% { opacity: 1; transform: translateX(0); } }
+
+/* --- 4. ÁTMENETEK ÉS MASZKOLÁS --- */
+.page-transition-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: #A68A00;
+    z-index: 9999999;
+    pointer-events: none;
+    animation: revealCircle 1.2s ease-in-out forwards;
+}
+
+@keyframes revealCircle {
+    0% { clip-path: circle(150% at 50% 90%); }
+    100% { clip-path: circle(0% at 50% 90%); }
+}
+
+.line-mask {
+    overflow: hidden;
+    display: block;
+    position: relative;
+    padding-bottom: 0.2em;
+    margin-bottom: -0.1em;
+}
+
+.animate-text {
+    display: block;
+    transform: translateY(60%);
+    will-change: transform;
+    transition: none !important; 
+}
+
+#about .animate-text {
+    transform: translateY(105%);
+    opacity: 0;
+}
+
+/* --- 5. EGYSÉGES SZEKCIÓCÍMEK --- */
+h2.animate-text {
+    color: var(--color-yellow);
+    font-size: clamp(50px, 10vw, 110px);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -4px;
+    line-height: 0.9;
+    margin-bottom: 40px;
+    filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.2));
+}
+
+.section-header-right { text-align: right; width: 100%; }
+
+/* --- 6. WHO AM I SECTION (KOLLÁZS LAYOUT) --- */
+.who-am-i-section { 
+    /* 160vh-ról levesszük 110-120vh-ra. 
+       Ez épp elég a parallax eltolódásoknak, de nem hagy tátongó űrt. */
+    min-height: 110vh; 
+    display: flex; 
+    align-items: flex-start; 
+    /* A padding alját (3. érték) levesszük 150-ről 20-ra */
+    padding: 150px 40px 20px 40px; 
+    position: relative;
+    overflow: hidden;
+}
+
+.collage-container {
+    position: relative;
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+    height: 120vh;
+}
+
+/* Szövegblokkok közös alapjai */
+.bio-block {
+    position: absolute;
+    z-index: 10;
+}
+
+/* 1. BLOKK: Tények (Bal felül) */
+.block-facts {
+    top: 5vh;
+    left: 0;
+    max-width: 400px;
+}
+.profession { font-weight: 700; color: var(--color-yellow); text-transform: uppercase; margin-bottom: 10px; }
+
+/* 2. BLOKK: Motiváció (Jobb oldalon, képre lógva) */
+.block-motivation {
+    top: 50vh;
+    right: 0;
+    text-align: right;
+    max-width: 550px;
+    z-index: 15;
+}
+.quote-style { font-style: italic; color: #888; font-size: 1.3rem; }
+.big-statement { 
+    font-size: clamp(1.8rem, 4vw, 2.6rem); 
+    font-weight: 900; 
+    line-height: 1.1; 
+    margin-top: 15px; 
+}
+
+/* 3. BLOKK: Folyamat (Bal lent) */
+.block-process {
+    top: 100vh;
+    left: 5%;
+    max-width: 400px;
+}
+.block-process p { font-weight: 700; font-size: 1.5rem; color: #666; }
+
+/* FOTÓ ELRENDEZÉS */
+.driver-image-wrapper {
+    position: absolute;
+    top: 15vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 450px;
+    z-index: 5;
+}
+
+.driver-image {
+    background-color: transparent !important;
+    background: none !important;
+    overflow: hidden;
+    border-left: 0px solid var(--color-yellow);
+    will-change: border-left;
+}
+
+.revealed-border {
+    border-left: 5px solid var(--color-yellow) !important;
+    transition: border-left 0.5s ease;
+}
+
+.driver-image img { 
+    width: 100%; 
+    filter: grayscale(100%) brightness(0); 
+    transition: none !important; 
+    will-change: transform, filter, opacity;
+}
+
+.driver-image img:hover { filter: grayscale(0%); transform: scale(1.02); transition: 0.3s !important; }
+
+/* --- 7. THE DECISION SECTION --- */
+.decision-section {
+    min-height: 130vh;
+    position: relative;
+    padding: 120px 40px;
+    display: flex;
+    align-items: center;
+    background-color: #080808;
+    overflow: hidden;
+}
+
+.background-year {
+    position: absolute;
+    top: 50%; left: 50%;
+    font-size: 45vw;
+    font-weight: 900;
+    color: rgba(255, 215, 0, 0.02);
+    z-index: 0;
+    pointer-events: none;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+.container-decision { width: 100%; max-width: 1300px; margin: 0 auto; position: relative; z-index: 2; }
+.decision-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 80px; align-items: center; }
+
+.highlight-year { font-size: 4rem; font-weight: 900; color: #fff; line-height: 1; }
+.sub-text { font-size: 1.3rem; color: #777; margin-bottom: 40px; }
+.text-block { margin-bottom: 50px; }
+.text-block p { font-size: 1.2rem; color: #bbb; }
+.bold-text p { font-weight: 700; color: #fff; font-size: 1.6rem; line-height: 1.3; }
+.yellow-highlight { color: var(--color-yellow) !important; }
+
+.image-reveal-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-left: 5px solid var(--color-yellow);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.parallax-img {
+    width: 100%; height: auto;
+    display: block;
+    transform: scale(1.3);
+    filter: grayscale(10%);
+    will-change: transform;
+}
+
+/* --- 8. ÚJ MANIFESZTUM SZEKCIÓ --- */
+.manifesto-section {
+    min-height: 100vh;
+    background-color: #080808;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 20;
+}
+
+.final-manifesto-v2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 15px;
+}
+
+.man-text {
+    font-size: clamp(3rem, 12vw, 8.5rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -3px;
+    line-height: 0.9;
+    display: block;
+    transform: translateY(80%); 
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+/*.outline-text {
+    color: transparent;
+    -webkit-text-stroke: 2.5px rgba(255, 255, 255, 0.2);
+}*/
+
+.yellow-solid {
+    color: var(--color-yellow);
+    filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.4));
+}
+
+/* --- 9. SPEED SEPARATOR --- */
+.speed-separator-section {
+    position: relative;
+    width: 100%;
+    height: 50vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    z-index: 15;
+
+    /* Alapszín a karbonnak */
+    background-color: #050505;
+
+    /* Két rétegű háttér: */
+    background-image: 
+        /* 1. RÉTEG (Felül): Maszk, ami szürkéből elhalványul (átlátszó lesz) */
+        linear-gradient(175deg, 
+            #080808 45%,             /* Felül teli szürke (Decisionhöz passzol) */
+            rgba(8, 8, 8, 0.8) 52%,  /* Itt kezd elhalványulni a középső vonalnál */
+            rgba(8, 8, 8, 0.3) 60%, 
+            transparent 75%          /* Alul teljesen átlátszó (kilátszik a karbon) */
+        ),
+        /* 2. RÉTEG (Alul): A karbon minta, ami az átlátszó részeken látszik majd */
+        repeating-linear-gradient(
+            -45deg,
+            rgba(255, 255, 255, 0.02) 0px,
+            rgba(255, 255, 255, 0.02) 2px,
+            transparent 2px,
+            transparent 10px
+        );
+}
+
+.streak-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    transform: rotate(-5deg) scale(1.1);
+}
+
+.streak {
+    width: 150%;
+    height: 1px;
+    background: var(--color-yellow);
+    opacity: 0.1;
+    filter: blur(1px);
+    box-shadow: 0 0 20px var(--color-yellow);
+    position: relative;
+    left: -25%;
+}
+
+.line-1 { height: 2px; }
+.line-2 {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 215, 0, 0.05);
+    height: 3px !important;
+    opacity: 1 !important;
+}
+.line-3 { height: 2px; }
+
+.pulse {
+    position: absolute;
+    top: 0;
+    left: -30%; 
+    width: 30%; 
+    height: 100%;
+    background: linear-gradient(90deg, 
+        rgba(255, 215, 0, 0) 0%, 
+        var(--color-yellow) 30%, 
+        rgba(255, 255, 255, 1) 100%
+    );
+    box-shadow: 0 0 15px #fff, 0 0 30px var(--color-yellow), 0 0 50px var(--color-yellow);
+    mix-blend-mode: screen; 
+    filter: brightness(1.5);
+    will-change: transform;
+}
+
+/* --- 10. TELEMETRY SEPARATOR --- */
+.telemetry-separator-section {
+    position: relative;
+    width: 100%;
+    height: 40vh;
+    /* A titok: több színmegálló (color stop) használata */
+    background: linear-gradient(-175deg, 
+        transparent 30%,         /* 30%-ig csak a karbon látszik */
+        rgba(8, 8, 8, 0.3) 40%,  /* Itt kezd el finoman bekúszni a szürke */
+        rgba(8, 8, 8, 0.8) 48%,  /* Itt már majdnem sötét */
+        #080808 52%              /* A középső vonal környékén válik teljessé */
+    );
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    z-index: 15;
+}
+
+.grid-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    transform: rotate(5deg) scale(1.1);
+    position: relative;
+    z-index: 2;
+}
+
+.grid-line {
+    width: 150%;
+    height: 2px;
+    position: relative;
+    left: -25%;
+    background-image: repeating-linear-gradient(90deg, 
+        var(--color-yellow) 0, 
+        var(--color-yellow) 40px, 
+        transparent 40px, 
+        transparent 80px
+    );
+    opacity: 0.15;
+    filter: blur(0.5px);
+}
+
+.dash-2 {
+    height: 4px;
+    opacity: 0.25;
+    background-image: repeating-linear-gradient(90deg, 
+        var(--color-yellow) 0, 
+        var(--color-yellow) 100px, 
+        transparent 100px, 
+        transparent 150px
+    );
+}
+
+.scan-bar {
+    position: absolute;
+    top: 0;
+    left: -20%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent 0%, var(--color-yellow) 50%, transparent 100%);
+    box-shadow: 0 0 20px var(--color-yellow);
+    mix-blend-mode: overlay;
+    opacity: 0.8;
+}
+
+/* --- 11. RESPONSIVE --- */
+@media (max-width: 1000px) {
+    .who-am-i-section { min-height: auto; padding: 100px 20px; display: block; }
+    .collage-container { height: auto; display: flex; flex-direction: column; align-items: center; gap: 40px; }
+    .bio-block, .driver-image-wrapper { position: static; transform: none; max-width: 100%; text-align: center; }
+    .block-facts { order: 1; }
+    .driver-image-wrapper { order: 2; width: 90%; }
+    .block-motivation { order: 3; }
+    .block-process { order: 4; }
+    .background-year { font-size: 60vw; }
+    h2.animate-text { font-size: clamp(40px, 12vw, 70px); letter-spacing: -2px; text-align: center !important; }
+}
+/**/
+/**/
+/**/
+/**/
+.curve-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    transition: none !important;
+    background-color: #050505;
+    /* Itt adjuk meg a mintát közvetlenül a szekciónak */
+    background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.02) 0px,
+        rgba(255, 255, 255, 0.02) 2px,
+        transparent 2px,
+        transparent 10px
+    );
+}
+
+.curve-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+}
+
+.learning-path-svg {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 60%; /* Csak a bal-közép részen van a görbe */
+    height: 50%;
+    transform: translateY(-50%);
+    opacity: 0.1;
+    pointer-events: none;
+}
+
+.story-overlay {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+}
+
+/* FIX SZÖVEG BALRA */
+.text-anchor {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.story-text {
+    position: absolute;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-weight: 700;
+    color: #fff;
+    opacity: 0;
+    line-height: 1.4;
+    max-width: 90%;
+}
+
+/* MOZGÓ KÉP JOBBRA */
+.image-track {
+    position: relative;
+    height: 100%;
+    overflow: visible;
+}
+
+.story-img {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    bottom: -50%; /* Alulról kicsit közelebb indul */
+    opacity: 0;
+    display: flex;
+    justify-content: center;
+    will-change: bottom, opacity;
+}
+
+.story-img img {
+    width: 80%;
+    height: 450px;
+    object-fit: cover;
+    border-left: 4px solid var(--color-yellow);
+    will-change: bottom, opacity, filter;
+}
+
+/**/
+
+.curve-section .section-header-center {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%; /* Teljes szélesség, hogy tudjunk benne centerezni */
+    display: flex;
+    justify-content: center;
+    z-index: 100;
+    pointer-events: none;
+    transition: none !important;
+}
+
+.curve-main-title {
+    text-align: center;
+    margin: 0; /* Alapértelmezett margók eltávolítása */
+    
+}
+
+.block-process {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;           /* Kicsit növeltem a távolságot a vonaltól */
+    width: 90%;          /* Legyen elég tere a képernyőn */
+    max-width: 1400px;   /* Engedjük tágulni */
+    margin: 120px auto;
+}
+
+.process-side {
+    flex: 0 0 auto;      /* Fontos: Ne hagyjuk, hogy a flexbox összenyomja! */
+}
+
+.process-side p {
+    font-size: 1.6rem;   /* Kicsit finomítottam a méreten, hogy biztosan elférjen 1 sorban */
+    font-weight: 900;
+    text-transform: uppercase;
+    font-style: italic;
+    white-space: nowrap; /* EZ A KULCS: Tiltja a tördelést */
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+/* Ha az első mondat túl sötét, itt adhatsz neki egy kis fényt */
+.side-left p {
+    color: rgba(255, 255, 255, 0.6); 
+    text-align: right;
+}
+
+.side-right p {
+    text-align: left;
+}
+
+.process-divider {
+    width: 4px;
+    height: 60px;
+    background-color: #FFD700;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    flex-shrink: 0;
+}
+
+/**/
+/* --- DECISION V2 IZOLÁLT STÍLUSOK --- */
+/* --- DECISION V2 TÜKRÖZÖTT --- */
+/* --- THE DECISION: 2023 HÁTTÉR JAVÍTÁS --- */
+
+.dec-v2-section {
+    position: relative;
+    padding-top: 250px;
+    min-height: 100vh;
+    background-color: #080808; /* Mély fekete háttér */
+    overflow: hidden; /* Hogy a hatalmas szám ne csináljon vízszintes görgetősávot */
+}
+
+.dec-bg-year {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* A transzformációt a JS is fogja piszkálni, de itt adjuk meg az alap középpontot */
+    transform: translate(-50%, -50%); 
+    
+    font-size: 45vw; /* Hatalmas méret, ami kitölti a szélességet */
+    font-weight: 900;
+    line-height: 1;
+    
+    /* Visszaállítva az eredeti stílus: nagyon halvány sárga/arany */
+    color: rgba(255, 215, 0, 0.03); 
+    
+    /* Ez biztosítja, hogy minden mögött legyen */
+    z-index: 0; 
+    
+    pointer-events: none;
+    white-space: nowrap;
+    user-select: none;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* A konténernek magasabb z-index kell, hogy a szám felett ússzon */
+.dec-main-container {
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto;
+    z-index: 2; 
+}
+
+/* --- TÜKRÖZÖTT BLOKKOK ÉS NAGY KÉP --- */
+
+.dec-v2-header { text-align: left; margin-bottom: 60px; }
+.dec-v2-header h2 { color: #FFD700; font-size: clamp(3rem, 10vw, 7rem); font-weight: 900; letter-spacing: -3px; }
+
+/* JOBB OLDAL: Kezdőszöveg */
+.dec-pos-right { 
+    margin-left: auto; 
+    max-width: 480px; 
+    text-align: right; 
+}
+
+/* KÉP: 580px széles, ahogy kérted */
+.dec-v2-image-wrap {
+    width: 580px; 
+    margin: -100px auto 0 auto;
+    border-right: 6px solid #FFD700; /* Tükrözött sárga csík */
+    box-shadow: 0 40px 80px rgba(0,0,0,0.8);
+    position: relative;
+    z-index: 5;
+}
+
+.dec-v2-img { width: 100%; display: block; filter: grayscale(10%); }
+
+/* BAL OLDAL: A képre lógó szöveg */
+.dec-pos-left { 
+    max-width: 600px; 
+    text-align: left; 
+    /* Átállítva: nem -180px, hanem pozitív érték, hogy lejjebb kezdjen */
+    margin-top: 350px; 
+    position: relative;
+    z-index: 10; /* Biztosítja, hogy a kép felett ússzon */
+}
+
+/* Tipográfia */
+.dec-v2-year { font-size: 5.5rem; font-weight: 900; color: #FFD700; line-height: 0.9; }
+.dec-v2-sub { color: #888; font-size: 1.3rem; margin-top: 10px; }
+.dec-v2-big { font-size: 2.8rem; font-weight: 900; color: #fff; line-height: 1; }
+.dec-v2-yellow {
+    color: var(--color-yellow) !important; /* Erős sárga */
+    font-size: 1.6rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-style: italic;
+    letter-spacing: -0.5px;
+    margin: 0;
+    /* Egy kis extra "versenyautós" ragyogás */
+    filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.3));
+}
+
+/* Biztosítjuk, hogy a JS animáció előtt is látszódjanak az elemek tesztelésnél */
+.dec-animate { opacity: 1; transform: translateY(0); }
+
+/* --- INTENTIONAL BLOCK JAVÍTÁS --- */
+.dec-pos-bottom {
+    margin-top: 10px !important; 
+    position: relative;
+    padding: 10px 0; /* Ez csinál helyet a vonalaknak felül és alul */
+    text-align: center;
+}
+
+.dec-pos-bottom > p.dec-animate {
+    color: rgba(255, 255, 255, 0.6); /* Szürkés szín */
+    font-size: 1.6rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-style: italic;
+    letter-spacing: -0.5px;
+    margin: 0;
+}
+
+/* A függőleges összekötő vonal */
+.intentional-connector {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 80px; /* A vonal hossza */
+    width: 2px;
+    overflow: hidden;
+}
+
+.connector-line {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, var(--color-yellow), transparent);
+    opacity: 0.3;
+}
+
+/* Ez a kis "fénygolyó" fog lefutni a vonalon */
+.connector-glow {
+    position: absolute;
+    top: -20px;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background: var(--color-yellow);
+    box-shadow: 0 0 15px var(--color-yellow);
+}
+
+.intentional-list {
+    margin-top: 10px;
+}
+
+/* Ha túl sok még mindig a hely, vedd lejjebb a szekció magasságát */
+.dec-v2-section {
+    position: relative;
+    padding: 100px 40px 0px 40px; /* Alul levettük a paddinget 0-ra */
+    min-height: 110vh; /* 160-ról vagy 130-ról levéve 110-re - ez a kulcs! */
+    background-color: #080808;
+    overflow: hidden;
+}
+
+.top-connector { top: 0; }
+.bottom-connector { bottom: 0;}
+
+/* Térköz a szekciók között */
+.section-spacer {
+    /* Vékonyabb, de még elég, hogy a két rögzített szekció ne akadjon össze */
+    height: 15vh; 
+    background-color: #050505;
+    
+    /* A megszokott karbon minta */
+    background-image: repeating-linear-gradient(
+        -45deg, 
+        rgba(255, 255, 255, 0.02) 0px, 
+        rgba(255, 255, 255, 0.02) 2px, 
+        transparent 2px, 
+        transparent 10px
+    );
+    
+    /* Biztosítjuk, hogy ne legyen semmi felesleges margó */
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.proof-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background-color: #050505;
+    background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.02) 0px, rgba(255, 255, 255, 0.02) 2px, transparent 2px, transparent 10px);
+    overflow: hidden;
+    z-index: 50; /* Legyen magasabb, mint az előzőek, hogy rácsúszhasson */
+}
+
+.proof-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.proof-card {
+    position: absolute;
+    width: 85%;
+    max-width: 1100px;
+    height: 500px;
+    display: flex;
+    background: #0a0a0a;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 50px 100px rgba(0, 0, 0, 0.9);
+    
+    /* Ne legyen opacity 0, mert a JS-ben most fix 1-gyel dolgozunk a mozgás miatt */
+    opacity: 1; 
+    will-change: transform;
+    z-index: 10;
+}
+
+.proof-card.reverse { flex-direction: row-reverse; }
+
+.card-img { flex: 1.5; overflow: hidden; }
+.card-img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.2) brightness(0.7); }
+
+.card-content { 
+    flex: 1; 
+    padding: 60px; 
+    display: flex; 
+    align-items: center; 
+    background: #0d0d0d;
+    border-left: 5px solid var(--color-yellow);
+}
+
+.proof-card.reverse .card-content { border-left: none; border-right: 5px solid var(--color-yellow); }
+
+.card-content p {
+    font-family: var(--main-font);
+    font-weight: 800;
+    font-style: italic;
+    font-size: clamp(1.2rem, 2.5vw, 2.2rem);
+    color: #fff;
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+.yellow-highlight { 
+    color: var(--color-yellow); 
+    display: block; 
+    margin-top: 20px; 
+    font-size: 1.2em; 
+    font-weight: 900; 
+}
+
+.proof-main-title {
+    position: absolute;
+    z-index: 100;
+    width: 100%;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    
+    /* 1. EXTRÉM VASTAGSÁG ÉS MÉRET */
+    font-family: var(--main-font);
+    font-weight: 900 !important;
+    font-size: clamp(3.5rem, 12vw, 6.5rem);
+    text-transform: uppercase;
+    
+    /* 2. A SPECIFIKUS SÁRGA ÉS ÁRNYÉKOK */
+    color: var(--color-yellow);
+    /* Belső sűrű sárga fény + külső glória + fekete mélység */
+    text-shadow: 0 0 10px rgba(255, 204, 0, 0.7),
+                 0 0 20px rgba(255, 204, 0, 0.4),
+                 3px 3px 0px rgba(0, 0, 0, 0.8);
+
+    /* 3. A DINAMIKA (Sűrített és döntött) */
+    letter-spacing: -0.05em !important; 
+    font-style: normal; /* Kikapcsoljuk az alap dőlést a pontosabb kontrollért */
+    transform: skewX(-12deg) scaleX(1.1); /* Ez adja meg azt az izmos racing hatást */
+    
+    /* 4. LEVÁGÁS ELLENI VÉDELEM */
+    line-height: 1.2 !important;
+    overflow: visible !important;
+    display: block;
+    
+    /* JS animációhoz alapállapot */
+    opacity: 0;
+}
